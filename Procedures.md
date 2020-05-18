@@ -1,4 +1,18 @@
+# Machine-level Code
 
+How does the source code is being processed to executable?
+1. C preprocessor expands the source code to include any files specified with #include commands and to expand any macros,s pecified with #define declarations.
+2. The compiler generates assembly code versions of the two source files having names p1.s and p2.s.
+3. The assembler converts the assembly code into binary object-code files p1.o and p2.o.
+  > Object code is one form of machine code—it contains binary representations of all of the instructions, but the addresses of global values are not yet filled in.
+4. The linker merges these two object-code files along with code implementing library functions (e.g., printf) and generates the final executable code file p.
+
+## Data Formats
+Go to page 202. Then, copy Figure 3.1
+
+> word = 16-bit
+> double word = 32-bit
+> quad word = 64-bit
 
 
 
