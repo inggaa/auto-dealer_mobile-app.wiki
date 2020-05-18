@@ -1,3 +1,7 @@
+
+
+
+
 # Procedures
 Program stack is used to manipulate passing both data (in the form of procedure parameters and return values) and to control from one part of a program to another.
 
@@ -10,8 +14,11 @@ The stack grows toward lower addresses and the stack pointer %esp points to the 
 stack pointer by an appropriate amount. Similarly, space can be deallocated by incrementing the stack pointer.
 
 ![](https://github.com/inggaa/auto-dealer_mobile-app/blob/master/stack-frame-structure.png)
+![](https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/ProgramCallStack2_en.png/350px-ProgramCallStack2_en.png)
 
 To use a stack frame, a thread keeps two pointers, one is called the Stack Pointer (SP), and the other is called the Frame Pointer (FP). SP always points to the "top" of the stack, and FP always points to the "top" of the frame. Additionally, the thread also maintains a program counter (PC) which points to the next instruction to be executed.
+
+Pushing an item on to the stack adjusts the stack pointer by the size of the item (either decrementing or incrementing, depending on the direction in which the stack grows in memory), pointing it to the next cell, and copies the new top item to the stack area.
 
 ## Transferring Control
 The instructions supporting procedure calls and returns are shown in the following table:
@@ -28,6 +35,7 @@ The call instruction push a return address on the stack and jump to the start of
 The ret instruction pops an address off the stack and jumps to this location. 
 
 The leave instruction can be used to prepare the stack for returning. (**Can't see the significance**)
+A leave instruction can be used to deallocate a stack frame
 
 ## Register Usage Conventions
 
@@ -45,3 +53,5 @@ stack frame and restore the value before it returns (in other words, the callee
 saves the value). When Q returns to P, the value of y will be in the callee-save
 register, either because the register was never altered or because it was saved
 and restored.
+
+> Underflow happens when we try to pop an item from an empty stack. Overflow happens when we try to push more items on a stack than it can hold. 
