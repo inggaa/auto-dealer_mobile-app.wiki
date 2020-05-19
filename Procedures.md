@@ -34,6 +34,8 @@ To use a stack frame, a thread keeps two pointers, one is called the Stack Point
 
 Pushing an item on to the stack adjusts the stack pointer by the size of the item (either decrementing or incrementing, depending on the direction in which the stack grows in memory), pointing it to the next cell, and copies the new top item to the stack area.
 
+Space can be allocated on the stack either by using push instructions or by subtracting offsets from the stack pointer. 
+
 ## Transferring Control
 The instructions supporting procedure calls and returns are shown in the following table:
 
